@@ -784,7 +784,9 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
       const E0 = D0 + 5.0;
       tl.to("#d3a-t2", { opacity: 0, duration: 0.4 }, E0);
       tl.to("#d3a-t3", { opacity: 1, duration: 0.6 }, E0 + 0.2);
-      const bar = mk("path", { d: pd([[960, 262], [960, 860]]), stroke: CHALK, "stroke-width": 3.0, fill: "none", "stroke-linecap": "round" }, drv); prepDraw(bar);
+      // the divider is the same crack the wall broke along (shifted to the centre, stretched to full height)
+      const barPts = KP.map(([x, y]) => [x - 1020 + 960, 262 + (y - 372) * (860 - 262) / (870 - 372)]);
+      const bar = mk("path", { d: pd(barPts), stroke: CHALK, "stroke-width": 3.0, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, drv); prepDraw(bar);
       tl.to(bar, { strokeDashoffset: 0, duration: 0.6, ease: "power2.in" }, E0 + 0.4);
       const ARGS = [["„Hibázik.”", "leértékeli: ha rossz, nem kell tartani tőle"],
                     ["„Nem érti, csak utánoz.”", "elvitatja: ez nem igazi intelligencia"],
@@ -958,8 +960,8 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
       <div id="d3b-p6b389" class="ph">tőke</div>
       <div id="d3b-p6b390" class="lb">Amit eddig az intelligencia jelének tartottunk:</div>
       <div id="d3b-p6b391" class=""><span class="li">tárgyi tudás<span class="s">MMLU; ügyvédi vizsga, Katz és mtsai 2024</span><span class="x"></span></span><span class="li">szövegértés<span class="s">PISA, OECD 2023</span><span class="x"></span></span><span class="li">beszélgetés<span class="s">Turing-teszt, Jones és Bergen 2025</span><span class="x"></span></span><span class="li">a másik fejébe látni<span class="s">Strachan és mtsai 2024</span><span class="x"></span></span><span class="li">analógia<span class="s">Webb és mtsai 2023</span><span class="x"></span></span><span class="li">kreativitás<span class="s">Hubert és mtsai 2024</span><span class="x"></span></span><span class="li">empátia, írásban<span class="s">Ayers és mtsai 2023</span><span class="x"></span></span><span class="li">matematikai bizonyítás<span class="s">IMO 2025</span><span class="x"></span></span></div>
+      <div id="d3b-p6b593" class="src">emberi szintű teszteredmények · a teszt nem bizonyítja, hogy gondolkodik</div>
       <div id="d3b-p6b592" class=""><span class="li yel" style="font-weight:700;">végigvezetni a tanulót az úton</span></div>
-      <div id="d3b-p6b593" class="src">tesztek, nem elme</div>
       <div id="d3b-p6b594" class="pl">A megkülönböztető jel nem tűnik el, hanem odébb költözik.</div>
       <div id="d3b-p6b595" class="src">Lawler 157. o.</div>
       <div id="d3b-p6b696" class="q">Mi marad csak emberi az intelligencia jellemzőiből?</div>
@@ -1147,7 +1149,7 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
       tl.to("#d3b-p6_2 .x", { scaleX: 1, duration: 0.4, stagger: 0.6, ease: "power2.in" }, 423.9);
       tl.to("#d3b-p6_2 .li:not(.yel)", { opacity: 0.5, duration: 0.4, stagger: 0.6 }, 424.2);
       tl.to("#d3b-p6b592", { opacity: 1, duration: 0.6 }, 432.3);
-      tl.to("#d3b-p6b593", { opacity: 1, duration: 0.6 }, 432.3);
+      tl.to("#d3b-p6b593", { opacity: 1, duration: 0.6 }, 424.2);
       tl.to("#d3b-p6b594", { opacity: 1, duration: 0.6 }, 432.3);
       tl.to("#d3b-p6b595", { opacity: 1, duration: 0.6 }, 432.3);
       tl.to("#d3b-p6b696", { opacity: 1, duration: 0.6 }, 440.6);
@@ -1195,8 +1197,8 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
     <div id="s4-wallbox" style="position:absolute; left:0; top:0; width:1920px; height:1080px;"><svg id="s4-wsvg" class="full" width="1920" height="1080" viewBox="0 0 1920 1080"></svg></div>
     <svg id="s4-svg" class="full" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
     <div id="s4-src" class="small" style="left:120px; top:40px; opacity:0;">kb. 40 000 hallgatói üzenet egy kurzusba épített AI-tutorral</div>
-    <div id="s4-greek" class="greek" style="left:850px; width:600px; text-align:center; top:730px; font-size:64px; opacity:0;">δοξόσοφοι</div>
-    <div id="s4-gloss" class="small" style="left:750px; width:800px; text-align:center; top:830px; opacity:0;">„bölcsnek látszók”: Platón az írástól féltette így a tanítványokat</div>
+    <div id="s4-greek" class="greek" style="left:850px; width:600px; text-align:center; top:250px; font-size:72px; opacity:0;">δοξόσοφοι</div>
+    <div id="s4-gloss" class="small" style="left:650px; width:1000px; text-align:center; top:352px; font-size:24px; opacity:0;">„bölcsnek látszók”: Platón így féltette a tanítványokat az írástól</div>
     <div id="s4-pre" class="small" style="left:1460px; top:40px; opacity:0;">előzetes kategóriák</div>
     <div class="ledge"></div>
   </div>
@@ -1266,8 +1268,10 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
       tl.to(tagT, { opacity: 1, duration: 0.6 }, 6.0);
       tl.to("#s4-src", { opacity: 1, duration: 0.8 }, 12.0);
       // the label is old: Plato feared writing would make pupils "wise in appearance" (Phaedrus 275b)
-      tl.to(["#s4-greek", "#s4-gloss"], { opacity: 1, duration: 1.0 }, 12.2);
-      tl.to(["#s4-greek", "#s4-gloss"], { opacity: 0, duration: 0.8 }, 19.5);
+      // the label is old: "AI-függő" turns into Plato's word for pupils spoilt by writing
+      tl.to(tagT, { opacity: 0, duration: 0.6 }, 12.2);
+      tl.to(["#s4-greek", "#s4-gloss"], { opacity: 1, duration: 1.0 }, 12.6);
+      tl.to("#s4-gloss", { opacity: 0, duration: 0.8 }, 19.5);
 
       // the split
       const G = [
@@ -1276,7 +1280,7 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
         { n: 20, cx: 1290, t: 28.0, pct: "20%", d: "gépnél a vége" },
         { n: 4,  cx: 1570, t: 32.0, pct: "4%",  d: "saját gondolat" },
       ];
-      tl.to(tagT, { opacity: 0.45, duration: 0.8 }, 19.5);
+      tl.to("#s4-greek", { opacity: 0.45, duration: 0.8 }, 19.5);
       // the mass gathers where the first group will stand; each group peels off in place,
       // and the rest moves on, packed, to the next group's place (no hollow rings left behind)
       const pack = (list, cx, t, dur) => list.forEach((d, k) => { const rr = 13 * Math.sqrt(k + 0.5), an = k * 2.39996;
@@ -1478,25 +1482,33 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
     #root-d7 .grid em { display: block; font-style: normal; font-size: 64px; font-weight: 700; }
     #root-d7 .grid .y em { color: #ffb020; }
     #root-d7 svg.full { position: absolute; left: 0; top: 0; }
+    #root-d7 .own { position: absolute; top: 226px; width: 520px; text-align: center; opacity: 0; }
+    #root-d7 .own .num { font-size: 132px; font-weight: 800; color: #ffb020; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    #root-d7 .own .pre { font-size: 44px; font-weight: 700; letter-spacing: 0; }
+    #root-d7 .own .unit { font-size: 34px; font-weight: 600; line-height: 1.2; margin: 16px 10px 12px; }
+    #root-d7 .own .sub { font-size: 22px; color: rgba(233,238,247,0.55); line-height: 1.35; margin: 0 16px; }
   </style>
   <div id="root-d7" data-composition-id="d7" data-width="1920" data-height="1080">
     <svg id="d7-svg" class="full" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
     <div id="d7-t" class="top nm" style="top:70px; opacity:0;">Honnan tudom?</div>
-    <div id="d7-c0" class="panel" style="left:120px; top:190px; width:860px;">
-      <div class="pl" style="font-weight:700;">13 720 cikk, ebből 1 753 mondja ki a tanárok hozzáállását</div>
-      <div class="pl">Scopus, 2021–26</div>
-      <div class="src">gépi besorolás, emberi kettős kódolás nélkül</div>
+    <div id="d7-ownl" style="position:absolute; left:112px; top:166px; padding:0 14px; background:#0b1426; color:#ffb020; font-size:30px; font-weight:700; line-height:40px; letter-spacing:0.04em; opacity:0; z-index:2;">SAJÁT KUTATÁSAINK</div>
+    <div id="d7-o0" class="own" style="left:114px;">
+      <div class="num"><span class="pre"></span><span id="d7-v0" data-to="13720">13 720</span></div>
+      <div class="unit">cikk a szakirodalomból</div>
+      <div class="sub">Scopus 2021–26 · ebből 1 753 mondja ki a tanárok hozzáállását · gépi besorolás, emberi kettős kódolás nélkül</div>
     </div>
-    <div id="d7-c1" class="panel" style="left:1100px; top:190px; width:720px;">
-      <div class="pl" style="font-weight:700;">kb. 40 000 hallgatói üzenet</div>
-      <div class="pl">egy kurzusba épített AI-tutorral</div>
-      <div class="src">előzetes, leíró kategóriák · Tamási 2026, The European Sociologist 55</div>
+    <div id="d7-o1" class="own" style="left:698px;">
+      <div class="num"><span class="pre">kb. </span><span id="d7-v1" data-to="40000">40 000</span></div>
+      <div class="unit">hallgatói üzenet egy kurzusba épített AI-tutornak</div>
+      <div class="sub">előzetes, leíró kategóriák · Tamási 2026, The European Sociologist 55</div>
     </div>
-    <div id="d7-c2" class="panel" style="left:1100px; top:410px; width:720px;">
-      <div class="pl" style="font-weight:700;">kérdőív: 312 felsőoktatási oktató</div>
-      <div class="src">2026 ősz · KEAB-engedéllyel · csak összesített adat</div>
+    <div id="d7-o2" class="own" style="left:1282px;">
+      <div class="num"><span class="pre"></span><span id="d7-v2" data-to="312">312</span></div>
+      <div class="unit">felsőoktatási oktató kérdőíve</div>
+      <div class="sub">2026 ősz · KEAB-engedéllyel<br>csak összesített adat</div>
     </div>
-    <div id="d7-r" class="panel" style="left:120px; top:650px; width:1700px; columns:2; column-gap:60px;">
+    <div id="d7-lit" class="small" style="left:120px; top:606px; font-size:26px; font-weight:700; opacity:0;">szakirodalom</div>
+    <div id="d7-r" class="panel" style="left:120px; top:654px; width:1700px; columns:2; column-gap:60px;">
       <div class="src" style="font-size:24px; margin:0 0 8px;">Lawler 2014 · Identity: Sociological Perspectives, 2. kiadás</div>
       <div class="src" style="font-size:24px; margin:0 0 8px;">Kosmyna és mtsai 2025 · Your Brain on ChatGPT · arXiv</div>
       <div class="src" style="font-size:24px; margin:0 0 8px;">Strömberg, Lei, Wu 2026 · The Generative AI Learning Penalty · CEPR</div>
@@ -1532,10 +1544,18 @@ html, body { margin: 0; height: 100%; background: #0b1426; overflow: hidden; }
       const tl = gsap.timeline({ paused: true });
       const svg = $("d7-svg");
       tl.to("#d7-t", { opacity: 1, duration: 0.8 }, 0.4);
-      tl.to("#d7-c0 > div", { opacity: 1, duration: 0.5, stagger: 0.2 }, 1.2);
-      tl.set(["#d7-c0", "#d7-c1", "#d7-c2", "#d7-r"], { opacity: 1 }, 0);
-      tl.to("#d7-c1 > div", { opacity: 1, duration: 0.5, stagger: 0.2 }, 8.0);
-      tl.to("#d7-c2 > div", { opacity: 1, duration: 0.5, stagger: 0.2 }, 14.0);
+      // own research: the frame draws itself, then each study lands with its number counting up (one click each)
+      const frame = mk("rect", { x: 84, y: 186, width: 1752, height: 400, rx: 20, stroke: YEL, "stroke-width": 2, fill: "none" }, svg);
+      const FL = 2 * (1752 + 400); frame.style.strokeDasharray = FL + " " + FL; frame.style.strokeDashoffset = FL;
+      tl.to(frame, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.8);
+      tl.to("#d7-ownl", { opacity: 1, duration: 0.5 }, 1.2);
+      const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      [1.8, 8.0, 14.0].forEach((t, k) => {
+        const el = $("d7-v" + k), to = +el.dataset.to, o = { v: 0 };
+        tl.fromTo("#d7-o" + k, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, t);
+        tl.fromTo(o, { v: 0 }, { v: to, duration: 1.4, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = fmt(o.v); } }, t);
+      });
+      tl.to("#d7-lit", { opacity: 1, duration: 0.4 }, 20.0);
       tl.to("#d7-r > div", { opacity: 1, duration: 0.4, stagger: 0.12 }, 20.0);
       tl.set({}, {}, 45.9);
 
